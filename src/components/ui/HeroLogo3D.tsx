@@ -53,13 +53,15 @@ export default function HeroLogo3D({
 
     // 3. Renderer (optimized for 60fps)
     const isHighDpi = typeof window !== "undefined" && window.devicePixelRatio > 1;
+    const isMobileDevice = typeof window !== "undefined" && window.innerWidth < 768;
     const renderer = new THREE.WebGLRenderer({
       alpha: true,
-      antialias: !isHighDpi, // Antialias is redundant on retina/4k screens and eats fillrate
-      powerPreference: "default",
+      antialias: !isHighDpi && !isMobileDevice,
+      powerPreference: isMobileDevice ? "low-power" : "default",
     });
     renderer.setSize(width, height);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    // Cap pixel ratio at 1 on mobile to cut GPU fill-rate in half
+    renderer.setPixelRatio(isMobileDevice ? 1 : Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.shadowMap.enabled = false; // Disable redundant multi-pass shadow map for disks
 
     containerRef.current.innerHTML = "";
@@ -72,7 +74,8 @@ export default function HeroLogo3D({
 
     const dirLight = new THREE.DirectionalLight(0xffffff, 2.5);
     dirLight.position.set(4, 5, 6);
-    dirLight.castShadow = true;
+    // castShadow disabled — shadowMap is off, no need to generate shadow maps
+    dirLight.castShadow = false;
     scene.add(dirLight);
 
     const limeLight = new THREE.PointLight(0xc7ff3d, 4, 12);

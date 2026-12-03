@@ -28,19 +28,30 @@ export default function Portfolio() {
     gsap.registerPlugin(ScrollTrigger);
 
     const cards = containerRef.current.querySelectorAll('.portfolio-card');
+    const totalCards = cards.length;
+
+    // Calculate total scroll distance based on card width × count
+    const getScrollDistance = () => {
+      const firstCard = cards[0] as HTMLElement;
+      if (!firstCard) return 0;
+      const cardWidth = firstCard.offsetWidth;
+      const gap = window.innerWidth < 640 ? 16 : window.innerWidth < 1024 ? 32 : 64;
+      return (cardWidth + gap) * (totalCards - 1);
+    };
 
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: sectionRef.current,
         start: "top top",
-        end: () => `+=${containerRef.current?.scrollWidth}`,
+        end: () => `+=${getScrollDistance()}`,
         scrub: 1,
         pin: true,
+        invalidateOnRefresh: true,
       },
     });
 
-    tl.to(cards, {
-      xPercent: -100 * (cards.length - 1),
+    tl.to(containerRef.current, {
+      x: () => -getScrollDistance(),
       ease: "none",
     });
 

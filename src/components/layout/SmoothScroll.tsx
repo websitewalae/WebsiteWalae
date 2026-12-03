@@ -13,41 +13,51 @@ export default function SmoothScroll({
   const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
+    // Skip smooth scroll on touch/mobile — native scroll is faster there
+    const isTouchDevice =
+      typeof window !== "undefined" &&
+      (window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 768);
+
     gsap.registerPlugin(ScrollTrigger);
 
-    const lenis = new Lenis({
-      duration: 0.75,
-      easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      orientation: "vertical",
-      gestureOrientation: "vertical",
-      smoothWheel: true,
-      wheelMultiplier: 1.0,
-      touchMultiplier: 1.5,
-    } as any);
+    if (!isTouchDevice) {
+      const lenis = new Lenis({
+        duration: 0.75,
+        easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        orientation: "vertical",
+        gestureOrientation: "vertical",
+        smoothWheel: true,
+        wheelMultiplier: 1.0,
+        touchMultiplier: 1.5,
+      } as any);
 
-    lenisRef.current = lenis;
+      lenisRef.current = lenis;
 
-    // Synchronize Lenis scroll position with GSAP ScrollTrigger
-    lenis.on("scroll", ScrollTrigger.update);
+      lenis.on("scroll", ScrollTrigger.update);
 
-    const updateTicker = (time: number) => {
-      lenis.raf(time * 1000);
-    };
+      const updateTicker = (time: number) => {
+        lenis.raf(time * 1000);
+      };
 
-    gsap.ticker.add(updateTicker);
-    // 500ms max lag smoothing with 33ms target for smooth 60fps pacing
-    gsap.ticker.lagSmoothing(500, 33);
+      gsap.ticker.add(updateTicker);
+      gsap.ticker.lagSmoothing(500, 33);
 
-    // Refresh after DOM layout settles
-    const refreshTimer = setTimeout(() => {
-      ScrollTrigger.refresh();
-    }, 300);
+      const refreshTimer = setTimeout(() => {
+        ScrollTrigger.refresh();
+      }, 300);
 
-    return () => {
-      clearTimeout(refreshTimer);
-      gsap.ticker.remove(updateTicker);
-      lenis.destroy();
-    };
+      return () => {
+        clearTimeout(refreshTimer);
+        gsap.ticker.remove(updateTicker);
+        lenis.destroy();
+      };
+    } else {
+      // On mobile: just refresh ScrollTrigger after mount
+      const refreshTimer = setTimeout(() => {
+        ScrollTrigger.refresh();
+      }, 300);
+      return () => clearTimeout(refreshTimer);
+    }
   }, []);
 
   return <>{children}</>;

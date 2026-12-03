@@ -168,3 +168,30 @@ html.lenis, html.lenis body {
   .prose td:first-child { color: var(--color-brand-text); font-weight: 600; }
   @media (min-width: 640px) { .prose h2 { font-size: 2rem; } .prose { font-size: 1.125rem; } }
 }
+
+/* Performance: GPU-accelerate elements that animate */
+canvas,
+.glass,
+[data-cursor] {
+  will-change: transform;
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Mobile performance: disable heavy blur on low-end */
+@media (max-width: 767px) {
+  .glass {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  .noise-overlay {
+    display: none;
+  }
+}
