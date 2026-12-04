@@ -1,4 +1,5 @@
 import Link from "next/link";
+import FeaturedImageField from "../FeaturedImageField";
 import { createArticle } from "../actions";
 import { createClient } from "@/utils/supabase/server";
 import { redirect } from "next/navigation";
@@ -72,12 +73,7 @@ export default async function CreateArticle(props: { searchParams?: Promise<{ er
               </div>
             </div>
 
-            {/* Featured Image */}
-            <div>
-              <label className="block text-sm font-medium text-brand-text-secondary mb-1">Featured Image URL</label>
-              <input type="text" name="cover_image" className="w-full bg-black/50 border border-white/10 rounded-lg px-4 py-3 focus:border-brand-accent focus:ring-1 focus:ring-brand-accent outline-none transition-all" placeholder="e.g. /images/articles/my-article.jpg or https://..." />
-              <p className="text-[11px] text-white/40 mt-1">Use a path like /images/articles/filename.jpg for local images, or a full URL for external images.</p>
-            </div>
+            <FeaturedImageField />
 
             {/* Excerpt */}
             <div>
