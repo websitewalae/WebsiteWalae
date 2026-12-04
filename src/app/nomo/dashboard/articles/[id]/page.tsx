@@ -1,4 +1,5 @@
 import Link from "next/link";
+import FeaturedImageField from "../FeaturedImageField";
 import { updateArticle, deleteArticle } from "../actions";
 import { createClient } from "@/utils/supabase/server";
 import { redirect, notFound } from "next/navigation";
@@ -150,22 +151,7 @@ export default async function EditArticle(props: EditArticleProps) {
               </div>
             </div>
 
-            {/* Featured Image */}
-            <div>
-              <label className="block text-sm font-medium text-brand-text-secondary mb-1">Featured Image URL</label>
-              <input
-                type="text"
-                name="cover_image"
-                defaultValue={article.cover_image || ""}
-                className="w-full bg-black/50 border border-white/10 rounded-lg px-4 py-3 focus:border-brand-accent focus:ring-1 focus:ring-brand-accent outline-none transition-all"
-                placeholder="e.g. /images/articles/my-article.jpg or https://..."
-              />
-              {article.cover_image && (
-                <div className="mt-3 w-full max-w-md aspect-video rounded-lg overflow-hidden bg-white/5 border border-white/10">
-                  <img src={article.cover_image} alt="Featured image preview" className="w-full h-full object-cover" />
-                </div>
-              )}
-            </div>
+            <FeaturedImageField initialUrl={article.cover_image || ""} />
 
             {/* Excerpt */}
             <div>
