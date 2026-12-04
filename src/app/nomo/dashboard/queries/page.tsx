@@ -3,7 +3,8 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import SqlSetupBox from "../articles/SqlSetupBox";
-import { updateQueryStatus, deleteQuery } from "./actions";
+import { deleteQuery } from "./actions";
+import QueryStatusForm from "./QueryStatusForm";
 
 export const dynamic = "force-dynamic";
 
@@ -134,23 +135,7 @@ export default async function QueriesDashboard() {
                         </div>
                       </td>
                       <td className="p-4">
-                        <form action={updateQueryStatus}>
-                          <input type="hidden" name="id" value={q.id} />
-                          <select 
-                            name="status" 
-                            defaultValue={q.status}
-                            onChange={(e) => e.target.form?.requestSubmit()}
-                            className={`px-3 py-1.5 rounded-lg text-xs font-bold outline-none cursor-pointer ${
-                              q.status === 'new' ? 'bg-green-500/20 text-green-400 border border-green-500/30' : 
-                              q.status === 'contacted' ? 'bg-blue-500/20 text-blue-400 border border-blue-500/30' : 
-                              'bg-white/10 text-white/50 border border-white/10'
-                            }`}
-                          >
-                            <option value="new" className="bg-black text-white">New</option>
-                            <option value="contacted" className="bg-black text-white">Contacted</option>
-                            <option value="archived" className="bg-black text-white">Archived</option>
-                          </select>
-                        </form>
+                        <QueryStatusForm id={q.id} status={q.status} />
                       </td>
                       <td className="p-4 text-right">
                         <form action={deleteQuery}>
