@@ -17,7 +17,7 @@ export default async function CreateArticle(props: { searchParams?: Promise<{ er
   if (!session) redirect("/nomo");
 
   return (
-    <div className="min-h-screen bg-brand-bg text-brand-text p-8">
+    <div className="p-4 sm:p-8 lg:p-10">
       <div className="max-w-4xl mx-auto">
         <header className="mb-8 border-b border-white/10 pb-6">
           <div className="text-sm text-brand-text-secondary mb-2">

@@ -29,7 +29,7 @@ export default async function EditArticle(props: EditArticleProps) {
   if (error || !article) {
     if (error && error.code !== "PGRST116") {
       return (
-        <div className="min-h-screen bg-brand-bg text-brand-text p-8">
+        <div className="p-4 sm:p-8 lg:p-10">
           <div className="max-w-4xl mx-auto">
             <header className="mb-8 border-b border-white/10 pb-6">
               <Link href="/nomo/dashboard/articles" className="inline-flex items-center gap-1.5 text-brand-text-secondary hover:text-white transition-colors mb-4">
@@ -53,7 +53,7 @@ export default async function EditArticle(props: EditArticleProps) {
   const deleteAction = deleteArticle.bind(null, article.id);
 
   return (
-    <div className="min-h-screen bg-brand-bg text-brand-text p-8">
+    <div className="p-4 sm:p-8 lg:p-10">
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <header className="mb-8 border-b border-white/10 pb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -67,7 +67,7 @@ export default async function EditArticle(props: EditArticleProps) {
             <h1 className="text-3xl font-bold">Edit Article</h1>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             {article.published && (
               <Link
                 href={`/articles/${article.slug}`}

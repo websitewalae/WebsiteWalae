@@ -99,7 +99,7 @@ export default async function ArticlesDashboard(props: { searchParams?: Promise<
   }
 
   return (
-    <div className="min-h-screen bg-brand-bg text-brand-text p-8">
+    <div className="p-4 sm:p-8 lg:p-10">
       <div className="max-w-7xl mx-auto">
         <header className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8 border-b border-white/10 pb-6">
           <div>
@@ -173,8 +173,8 @@ export default async function ArticlesDashboard(props: { searchParams?: Promise<
             </div>
 
             {/* Articles Table */}
-            <div className="bg-black/40 border border-white/5 rounded-xl overflow-hidden">
-              <table className="w-full text-left text-sm">
+            <div className="overflow-x-auto rounded-2xl border border-white/10 bg-[#1a1c20]">
+              <table className="w-full min-w-[680px] text-left text-sm">
                 <thead className="bg-white/5 border-b border-white/10 text-brand-text-secondary">
                   <tr>
                     <th className="p-4 font-medium w-12"></th>

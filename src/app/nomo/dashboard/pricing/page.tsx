@@ -1,7 +1,7 @@
 import { createClient } from "@/utils/supabase/server";
 import { redirect } from "next/navigation";
 import Link from "next/link";
-import { getAllPackages, type PricingPackage } from "@/lib/packages";
+import { type PricingPackage } from "@/lib/packages";
 import PricingAdminClient from "./PricingAdminClient";
 
 export const dynamic = "force-dynamic";
@@ -29,7 +29,7 @@ export default async function PricingAdminPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#050505] text-white p-8 pt-28">
+    <div className="p-4 sm:p-8 lg:p-10">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="flex items-center justify-between mb-8">
@@ -37,7 +37,7 @@ export default async function PricingAdminPage() {
             <Link href="/nomo/dashboard" className="text-xs font-mono text-brand-text-muted hover:text-brand-accent transition-colors mb-2 block">
               ← Back to Dashboard
             </Link>
-            <h1 className="text-3xl font-black uppercase tracking-tight">
+            <h1 className="text-3xl font-bold tracking-tight">
               Manage Pricing
             </h1>
             <p className="text-brand-text-secondary text-sm mt-1">

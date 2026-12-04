@@ -1,0 +1,31 @@
+.shell {
+  --color-brand-bg: #141517;
+  --color-brand-text: #f6f6f4;
+  --color-brand-text-secondary: #b2b6bf;
+  --color-brand-text-muted: #969ba6;
+  --color-brand-glass: #1a1c20;
+  background: var(--color-brand-bg);
+  color: var(--color-brand-text);
+}
+
+.shell :is(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--color-brand-accent);
+  outline-offset: 3px;
+}
+
+.hero {
+  isolation: isolate;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 90% 10%, #353e28, transparent 68%), #1b2019;
+}
+
+.hero::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  background-image: linear-gradient(#d8ffab12 1px, transparent 1px), linear-gradient(90deg, #d8ffab12 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: linear-gradient(90deg, transparent 20%, #000);
+  pointer-events: none;
+}
