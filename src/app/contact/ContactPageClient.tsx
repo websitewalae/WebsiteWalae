@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, Phone, MapPin, Mail, Clock, MessageCircle } from "lucide-react";
 import Footer from "@/components/layout/Footer";
 import Link from "next/link";
+import { websiteWalaeLocation } from "@/lib/website-walae-location";
 
 export default function ContactPageClient() {
   return (
@@ -53,7 +54,7 @@ export default function ContactPageClient() {
             Visit or reach Website Walae in Lucknow
           </h2>
           <a
-            href="https://www.google.com/maps/search/?api=1&query=Website+Walae+Halwasiya+Market+Hazratganj+Lucknow"
+            href={websiteWalaeLocation.mapsUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="flex gap-4 p-6 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-brand-accent/50 transition-colors"
@@ -62,7 +63,10 @@ export default function ContactPageClient() {
             <div>
               <div className="font-bold text-white">Office</div>
               <address className="not-italic text-brand-text-secondary">
-                Halwasiya Market, Hazratganj,<br />Lucknow, Uttar Pradesh 226001
+                {websiteWalaeLocation.address.streetAddress}<br />
+                {websiteWalaeLocation.address.addressLocality}, {websiteWalaeLocation.address.addressRegion}{" "}
+                {websiteWalaeLocation.address.postalCode}<br />
+                {websiteWalaeLocation.landmark}
               </address>
               <span className="text-sm text-brand-accent">Get directions</span>
             </div>
