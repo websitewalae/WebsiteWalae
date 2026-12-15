@@ -6,6 +6,40 @@ import ShareButtons from "./ShareButtons";
 import Footer from "@/components/layout/Footer";
 import { ArrowLeft, ArrowRight, Calendar, Clock, MapPin, Sparkles, HelpCircle, CheckCircle2 } from "lucide-react";
 
+// Search titles for existing guides; keep the full editorial H1 intact.
+const SEARCH_TITLES: Record<string, string> = {
+  "branding-services-lucknow": "Branding Services in Lucknow: Brand Kit Guide",
+  "business-photography-lucknow": "Business Photography in Lucknow: Shoot Guide",
+  "corporate-video-production-lucknow": "Corporate Video Production in Lucknow",
+  "event-videography-lucknow": "Event Videography in Lucknow: Booking Guide",
+  "food-photography-lucknow": "Food Photography in Lucknow for Restaurants",
+  "instagram-reel-production-lucknow": "Instagram Reel Production in Lucknow",
+  "personal-branding-photography-lucknow": "Personal Branding Photography in Lucknow",
+  "product-photography-lucknow": "Product Photography in Lucknow: Catalog Guide",
+  "real-estate-photography-lucknow": "Real Estate Photography in Lucknow",
+  "video-ad-production-lucknow": "Video Ad Production in Lucknow: Meta Ads Guide",
+};
+
+const SERVICE_LINKS: Record<string, { slug: string; label: string }> = {
+  "branding-services-lucknow": { slug: "content-creation-lucknow", label: "Content creation services in Lucknow" },
+  "business-photography-lucknow": { slug: "content-creation-lucknow", label: "Business content creation in Lucknow" },
+  "food-photography-lucknow": { slug: "content-creation-lucknow", label: "Content creation for restaurants in Lucknow" },
+  "product-photography-lucknow": { slug: "content-creation-lucknow", label: "Product content creation in Lucknow" },
+  "personal-branding-photography-lucknow": { slug: "content-creation-lucknow", label: "Personal branding content creation" },
+  "real-estate-photography-lucknow": { slug: "video-production-lucknow", label: "Video production services in Lucknow" },
+  "corporate-video-production-lucknow": { slug: "video-production-lucknow", label: "Corporate video production services" },
+  "event-videography-lucknow": { slug: "video-production-lucknow", label: "Video production services in Lucknow" },
+  "instagram-reel-production-lucknow": { slug: "social-media-marketing-lucknow", label: "Social media marketing services in Lucknow" },
+  "video-ad-production-lucknow": { slug: "meta-ads-lucknow", label: "Meta Ads services in Lucknow" },
+  "website-development-cost-in-lucknow": { slug: "website-development-lucknow", label: "Website development services in Lucknow" },
+  "social-media-marketing-packages-lucknow": { slug: "social-media-marketing-lucknow", label: "Social media marketing packages in Lucknow" },
+  "how-to-rank-on-google-maps-lucknow": { slug: "seo-lucknow", label: "Local SEO services in Lucknow" },
+  "best-seo-company-in-lucknow": { slug: "seo-lucknow", label: "SEO services in Lucknow" },
+  "why-lucknow-businesses-upgrading-nextjs-web-platforms": { slug: "website-development-lucknow", label: "Website development services in Lucknow" },
+  "how-indian-brands-scale-instagram-reels-meta-ads": { slug: "meta-ads-lucknow", label: "Meta Ads services in Lucknow" },
+  "ranking-google-discover-ai-overviews-india": { slug: "seo-lucknow", label: "SEO and search visibility services" },
+};
+
 export async function generateMetadata(props: {
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
@@ -18,7 +52,7 @@ export async function generateMetadata(props: {
     };
   }
 
-  const title = article.seo_title || article.title;
+  const title = article.seo_title || SEARCH_TITLES[article.slug] || article.title;
   const description =
     article.seo_description ||
     "Authoritative insights on web development, digital marketing, and business scaling in Lucknow and India from Website Walae.";
@@ -88,6 +122,8 @@ export default async function ArticlePage(props: {
 
   // Get related articles by category for intelligent matching
   const relatedArticles = await getRelatedArticles(article.slug, article.category, 3);
+
+  const serviceLink = SERVICE_LINKS[article.slug];
 
   const formattedDate = new Date(article.created_at).toLocaleDateString("en-IN", {
     day: "numeric",
@@ -245,9 +281,9 @@ export default async function ArticlePage(props: {
               <MapPin className="w-4 h-4" />
               <span>Local &amp; All-India Strategic Blueprint</span>
             </div>
-            <h3 className="text-lg font-bold text-white mb-2">
+            <h2 className="text-lg font-bold text-white mb-2">
               Why This Matters for Businesses in Lucknow &amp; Across India
-            </h3>
+            </h2>
             <p className="text-sm text-brand-text-secondary leading-relaxed">
               {article.geo_summary}
             </p>
@@ -261,9 +297,9 @@ export default async function ArticlePage(props: {
               <HelpCircle className="w-4 h-4" />
               <span>Frequently Asked Questions</span>
             </div>
-            <h3 className="text-2xl font-bold text-white mb-6">
+            <h2 className="text-2xl font-bold text-white mb-6">
               Expert Q&amp;A &amp; Quick Takeaways
-            </h3>
+            </h2>
             <div className="flex flex-col gap-4">
               {article.aeo_faq.map((faq, i) => (
                 <div
@@ -281,6 +317,16 @@ export default async function ArticlePage(props: {
               ))}
             </div>
           </div>
+        )}
+
+        {serviceLink && (
+          <section className="my-12 rounded-2xl border border-white/10 p-6">
+            <h2 className="mb-3 text-xl font-bold text-white">Related services</h2>
+            <p className="mb-4 text-white/80">Explore what we offer, how projects work, and pricing before requesting a quote.</p>
+            <Link href={`/services/${serviceLink.slug}`} className="font-semibold text-brand-accent underline">
+              {serviceLink.label}
+            </Link>
+          </section>
         )}
 
         {/* Bottom Conversion Box */}
