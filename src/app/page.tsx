@@ -3,7 +3,7 @@ import HomePageClient from "./HomePageClient";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Website Walae | Best Digital Marketing Agency in Lucknow",
+  title: { absolute: "Website Walae | Digital Marketing Agency in Lucknow" },
   description:
     "Website Walae is a digital marketing agency in Hazratganj, Lucknow for websites, SEO, social media, reels, video production and Meta Ads that bring enquiries.",
   keywords: [
