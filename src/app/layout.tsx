@@ -6,6 +6,7 @@ import SmoothScroll from "@/components/layout/SmoothScroll";
 import CustomCursor from "@/components/layout/CustomCursor";
 import Navigation from "@/components/layout/Navigation";
 import QuickContact from "@/components/layout/QuickContact";
+import { websiteWalaeLocation } from "@/lib/website-walae-location";
 
 
 const interTight = Inter_Tight({
@@ -17,7 +18,7 @@ const interTight = Inter_Tight({
 export const metadata: Metadata = {
   metadataBase: new URL("https://websitewalae.com"),
   title: {
-    default: "Website Walae | Best Digital Marketing Agency in Lucknow",
+    default: "Website Walae | Digital Marketing Agency in Lucknow",
     template: "%s | Website Walae",
   },
   description: "Website Walae is a digital marketing agency in Hazratganj, Lucknow for websites, SEO, social media, reels, video production and Meta Ads that bring enquiries.",
@@ -43,7 +44,7 @@ export const metadata: Metadata = {
     telephone: false,
   },
   openGraph: {
-    title: "Website Walae | Best Digital Marketing Agency in Lucknow",
+    title: "Website Walae | Digital Marketing Agency in Lucknow",
     description: "Website Walae is a digital marketing agency in Hazratganj, Lucknow for websites, SEO, social media, reels, video production and Meta Ads that bring enquiries.",
     url: "https://websitewalae.com",
     siteName: "Website Walae",
@@ -54,13 +55,13 @@ export const metadata: Metadata = {
         url: "https://websitewalae.com/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Website Walae — Best Digital Marketing Agency in Lucknow",
+        alt: "Website Walae — Digital Marketing Agency in Lucknow",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Website Walae | Best Digital Marketing Agency in Lucknow",
+    title: "Website Walae | Digital Marketing Agency in Lucknow",
     description: "Website Walae is a digital marketing agency in Hazratganj, Lucknow for websites, SEO, social media, reels, video production and Meta Ads that bring enquiries.",
     creator: "@websitewalae",
     images: ["https://websitewalae.com/og-image.png"],
@@ -70,7 +71,7 @@ export const metadata: Metadata = {
   },
   other: {
     "geo.placename": "Lucknow",
-    "geo.position": "26.8467;80.9462",
+    "geo.position": `${websiteWalaeLocation.latitude};${websiteWalaeLocation.longitude}`,
     "geo.region": "IN-UP",
     "facebook-domain-verification": "mqq17fjbmvhhso3widxxe6hwfn44j2",
   },
@@ -101,6 +102,7 @@ const organizationSchema = {
   "@type": ["Organization", "LocalBusiness"],
   "@id": "https://websitewalae.com/#organization",
   "name": "Website Walae",
+  "alternateName": "WebsiteWalae",
   "url": "https://websitewalae.com",
   "logo": "https://websitewalae.com/logo.png",
   "image": "https://websitewalae.com/og-image.png",
@@ -110,16 +112,13 @@ const organizationSchema = {
   "priceRange": "₹₹",
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "Halwasiya Market",
-    "addressLocality": "Hazratganj",
-    "addressRegion": "Uttar Pradesh",
-    "postalCode": "226001",
-    "addressCountry": "IN"
+    ...websiteWalaeLocation.address
   },
+  "hasMap": websiteWalaeLocation.mapsUrl,
   "geo": {
     "@type": "GeoCoordinates",
-    "latitude": 26.8467,
-    "longitude": 80.9462
+    "latitude": websiteWalaeLocation.latitude,
+    "longitude": websiteWalaeLocation.longitude
   },
   "areaServed": [
     {
@@ -183,11 +182,7 @@ const websiteSchema = {
   "@type": "WebSite",
   "name": "Website Walae",
   "url": "https://websitewalae.com",
-  "publisher": {
-    "@type": "Organization",
-    "name": "Website Walae",
-    "logo": "https://websitewalae.com/logo.png"
-  },
+  "publisher": { "@id": "https://websitewalae.com/#organization" },
   "potentialAction": {
     "@type": "SearchAction",
     "target": "https://websitewalae.com/articles?q={search_term_string}",

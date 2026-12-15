@@ -8,6 +8,15 @@ const nextConfig: NextConfig = {
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
     minimumCacheTTL: 60,
   },
+  async redirects() {
+    // Former public pages with a matching destination on the current site.
+    return [
+      { source: "/home", destination: "/", permanent: true },
+      { source: "/best-seo-services-in-lucknow", destination: "/services/seo-lucknow", permanent: true },
+      { source: "/best-digital-marketing-company-in-india", destination: "/services/digital-marketing-lucknow", permanent: true },
+      { source: "/digital-marketing-services", destination: "/services/digital-marketing-lucknow", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {
