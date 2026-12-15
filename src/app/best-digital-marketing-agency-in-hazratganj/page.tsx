@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight, Search, Share2, BarChart3, Globe, Palette, FileT
 import HazratganjFaqAccordion from "./HazratganjFaqAccordion";
 
 /* ────────── SEO METADATA ────────── */
-const PAGE_TITLE = "Best Digital Marketing Agency in Hazratganj, Lucknow";
+const PAGE_TITLE = "Digital Marketing Agency in Hazratganj";
 const PAGE_DESC =
   "Digital marketing agency in Hazratganj, Lucknow for SEO, social media, reels, Meta Ads and websites. Visit Website Walae at Halwasiya Market or call today.";
 const CANONICAL = "https://websitewalae.com/best-digital-marketing-agency-in-hazratganj";

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import AboutPageClient from "./AboutPageClient";
 
 export const metadata: Metadata = {
-  title: "About Us | Digital Marketing Agency in Lucknow",
+  title: "About Our Digital Agency in Lucknow",
   description: "Website Walae is a digital marketing and creative agency in Hazratganj, Lucknow, combining design, technology, content and marketing to grow businesses.",
   keywords: ["About Website Walae", "Digital Creative Agency Lucknow", "About Us", "Creative Agency"],
   alternates: {
