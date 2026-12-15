@@ -6,7 +6,7 @@ import Link from "next/link";
 import { ArrowRight, BookOpen, Flame } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Digital Marketing Guides for Lucknow Businesses",
+  title: "Digital Marketing Guides for Lucknow",
   description: "Guides on website costs, SEO, Google Maps, Instagram reels and Meta Ads for businesses in Lucknow, with real prices from Website Walae.",
   keywords: [
     "Website Walae Articles",
