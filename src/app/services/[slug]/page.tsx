@@ -124,7 +124,7 @@ const SERVICES_DATA: Record<string, ServiceData> = {
   "seo-lucknow": {
     slug: "seo-lucknow",
     title: "SEO",
-    metaTitle: "SEO Services in Lucknow | SEO Agency & Growth Partner",
+    metaTitle: "SEO Services in Lucknow | Local & Technical SEO",
     metaDescription: "SEO services in Lucknow from ₹12,000/month: technical fixes, Google Business Profile, local SEO and content that brings enquiries. Website Walae, Hazratganj.",
     h1: "SEO Services in Lucknow",
     tagline: "Sub-second technical architecture, Google Maps 3-Pack authority, and search visibility engineered for qualified commercial leads.",
