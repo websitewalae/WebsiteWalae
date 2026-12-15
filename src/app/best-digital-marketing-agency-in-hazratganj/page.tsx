@@ -3,12 +3,15 @@ import Link from "next/link";
 import Footer from "@/components/layout/Footer";
 import { ArrowLeft, ArrowRight, Search, Share2, BarChart3, Globe, Palette, FileText, MapPin, Phone, Mail, CheckCircle2, Sparkles, TrendingUp, Users, Target, Eye, ShieldCheck, Clock, Calendar, ChevronDown } from "lucide-react";
 import HazratganjFaqAccordion from "./HazratganjFaqAccordion";
+import { websiteWalaeLocation } from "@/lib/website-walae-location";
 
 /* ────────── SEO METADATA ────────── */
 const PAGE_TITLE = "Digital Marketing Agency in Hazratganj";
 const PAGE_DESC =
-  "Digital marketing agency in Hazratganj, Lucknow for SEO, social media, reels, Meta Ads and websites. Visit Website Walae at Halwasiya Market or call today.";
+  "A Hazratganj, Lucknow agency for local SEO, Google Maps, websites, video production and Meta Ads. See Website Walae’s work, pricing and office details.";
 const CANONICAL = "https://websitewalae.com/best-digital-marketing-agency-in-hazratganj";
+const PUBLISHED_DATE = "2025-06-15T10:00:00Z";
+const MODIFIED_DATE = "2026-12-15";
 const COVER_IMAGE = "/images/articles/hazratganj-digital-marketing.jpg";
 const COVER_URL = `https://websitewalae.com${COVER_IMAGE}`;
 
@@ -35,8 +38,8 @@ export const metadata: Metadata = {
     url: CANONICAL,
     siteName: "Website Walae",
     type: "article",
-    publishedTime: "2025-06-15T10:00:00Z",
-    modifiedTime: new Date().toISOString(),
+    publishedTime: PUBLISHED_DATE,
+    modifiedTime: MODIFIED_DATE,
     authors: ["Website Walae"],
     images: [{ url: COVER_URL, width: 1200, height: 675, alt: "Best Digital Marketing Agency in Hazratganj – Website Walae" }],
   },
@@ -60,58 +63,37 @@ const articleSchema = {
   headline: PAGE_TITLE,
   description: PAGE_DESC,
   image: [COVER_URL],
-  datePublished: "2025-06-15T10:00:00Z",
-  dateModified: "2026-11-13T10:00:00Z",
+  datePublished: PUBLISHED_DATE,
+  dateModified: MODIFIED_DATE,
   mainEntityOfPage: { "@type": "WebPage", "@id": CANONICAL },
-  author: { "@type": "Organization", name: "Website Walae", url: "https://websitewalae.com" },
-  publisher: {
-    "@type": "Organization",
-    name: "Website Walae",
-    url: "https://websitewalae.com",
-    logo: { "@type": "ImageObject", url: "https://websitewalae.com/logo.png" },
-  },
+  author: { "@id": "https://websitewalae.com/#organization" },
+  publisher: { "@id": "https://websitewalae.com/#organization" },
 };
 
 const faqData = [
   {
-    question: "Which is the best digital marketing agency in Hazratganj, Lucknow?",
-    answer:
-      "Website Walae is widely recognized as the best digital marketing agency in Hazratganj, Lucknow. With a headquarters near Hazratganj and a strong track record of helping local businesses grow online, Website Walae offers end-to-end digital marketing services including SEO, social media marketing, PPC advertising, website development, and content marketing — all tailored to the Hazratganj market.",
+    question: "Where is Website Walae’s office in Hazratganj?",
+    answer: "Our office is on the second floor of Halwasiya House, 11 Mahatma Gandhi Marg, opposite UCO Bank in Hazratganj, Lucknow. We’re open Monday to Saturday, 10 AM to 7 PM.",
   },
   {
-    question: "What services do digital marketing agencies in Hazratganj offer?",
-    answer:
-      "Top digital marketing agencies in Hazratganj like Website Walae offer a comprehensive suite of services: Search Engine Optimization (SEO), Social Media Marketing (SMM) on Facebook, Instagram & LinkedIn, Google Ads & Meta Ads (PPC), responsive website design and development, content marketing (blogs, videos, infographics), local business marketing with Google Business Profile optimization, and brand strategy consulting.",
+    question: "What digital marketing services does Website Walae offer in Lucknow?",
+    answer: "We offer website development, SEO and Google Business Profile optimisation, social media content, video production, Meta Ads and digital PR. The work can be scoped around one service or a combination.",
   },
   {
-    question: "How do I choose the right digital marketing agency in Hazratganj?",
-    answer:
-      "Look for an agency with proven local market knowledge, transparent pricing, a diverse portfolio of Hazratganj-area clients, and monthly reporting with clear ROI metrics. Website Walae checks all these boxes — we understand Hazratganj's unique business culture, provide customized strategies (not cookie-cutter plans), and share detailed monthly performance reports so you always know how your campaigns are performing.",
+    question: "How should I compare digital marketing agencies in Hazratganj?",
+    answer: "Ask for examples of recent work, a written scope, sample reporting and a breakdown of service fees and ad spend. If local enquiries are the priority, ask how the agency measures calls, forms and Google Maps actions.",
   },
   {
-    question: "Are digital marketing services in Hazratganj affordable for small businesses?",
-    answer:
-      "Yes! Website Walae offers flexible packages designed specifically for small businesses, startups, and local shops in Hazratganj. Our transparent pricing model means no hidden fees or surprise costs. We create customized plans that match your budget while still delivering measurable results — from basic social media management to full-funnel marketing strategies.",
+    question: "What do digital marketing services cost in Lucknow?",
+    answer: "Our published rates start from ₹12,000 per month for SEO and ₹10,000 per month for social media management. Website development is quoted as a project. The final price depends on the work agreed, and ad budgets are separate.",
   },
   {
-    question: "Can a digital marketing agency help me grow my local business in Hazratganj?",
-    answer:
-      "Absolutely. Website Walae specializes in location-based marketing for Hazratganj businesses. Through local SEO, Google Business Profile optimization, hyper-targeted social media campaigns, and community engagement strategies, we have helped boutiques see 40% more footfalls, law firms generate repeat client leads, and coaching centers double their enrollment — all within 3 months.",
+    question: "Can you help local businesses improve Google Maps visibility?",
+    answer: "We check Business Profile categories and services, confirm that contact details match the website, and improve relevant pages so people can understand what you offer. Maps positions vary with the search and the searcher’s location.",
   },
   {
-    question: "How long does it take to see results from digital marketing in Hazratganj?",
-    answer:
-      "Results depend on the strategy. PPC campaigns and social media ads can generate leads within the first week. SEO results typically take 3–6 months to show significant ranking improvements. At Website Walae, we set clear timelines and milestones so you can track progress from day one. Our Hazratganj clients typically see measurable improvements in traffic and leads within the first 90 days.",
-  },
-  {
-    question: "Does Website Walae provide monthly reports and analytics?",
-    answer:
-      "Yes. Transparency is one of our core values. Every client receives detailed monthly reports that include website traffic analytics, keyword ranking updates, social media engagement metrics, ad campaign performance (impressions, clicks, conversions, ROAS), and actionable recommendations for the next month. We also schedule monthly review calls to walk you through the data.",
-  },
-  {
-    question: "What industries does Website Walae serve in Hazratganj?",
-    answer:
-      "We serve a wide range of industries in and around Hazratganj, including retail & fashion boutiques, restaurants & cafés, coaching centers & educational institutions, law firms & professional services, healthcare clinics, real estate agencies, hospitality businesses, and e-commerce brands. Our customized approach ensures every industry gets a strategy that speaks to its unique audience.",
+    question: "How do you report progress?",
+    answer: "For SEO, we use Search Console and Google Business Profile data to track visibility, clicks and Maps actions. We review enquiries and other agreed goals with the client so reporting reflects how the service is used.",
   },
 ];
 
@@ -130,8 +112,8 @@ const services = [
   {
     icon: "Search",
     title: "Search Engine Optimization (SEO)",
-    desc: "We apply advanced SEO methods — on-page optimization, local SEO, technical audits, and authoritative backlink building — to position your business at the top of Google for high-intent keywords. Our data-driven approach ensures sustained organic traffic growth.",
-    highlight: "Rank #1 on Google",
+    desc: "We fix technical issues, improve pages for the services customers search for, and align your website with your Google Business Profile.",
+    highlight: "SEO & Google Maps",
   },
   {
     icon: "Share2",
@@ -141,15 +123,15 @@ const services = [
   },
   {
     icon: "Target",
-    title: "Pay-Per-Click Advertising (PPC)",
-    desc: "Don't wait months for organic results. Our Google Ads and Meta Ads campaigns deliver qualified leads and sales from day one — optimized for maximum ROAS within your budget. We A/B test every ad creative and landing page.",
-    highlight: "Instant Lead Generation",
+    title: "Meta Ads",
+    desc: "We plan Facebook and Instagram campaigns, test creative and landing pages, and report spend and enquiries against your budget.",
+    highlight: "Facebook & Instagram",
   },
   {
     icon: "Globe",
     title: "Website Design & Development",
-    desc: "Your website is your 24/7 digital storefront. We design blazing-fast, responsive, SEO-friendly websites on modern frameworks that turn visitors into paying customers. Mobile-first, performance-obsessed, conversion-optimized.",
-    highlight: "Sub-Second Load Times",
+    desc: "We develop mobile-friendly websites and online shops with clear service information, contact forms and a straightforward path to enquiry or checkout.",
+    highlight: "Websites & Online Stores",
   },
   {
     icon: "FileText",
@@ -160,8 +142,8 @@ const services = [
   {
     icon: "MapPin",
     title: "Local Business Marketing",
-    desc: "If you're targeting Hazratganj customers or anywhere in Lucknow, our location-based strategies make you the go-to brand. Google Business Profile optimization, local citations, geo-targeted ads, and community-driven campaigns.",
-    highlight: "Dominate Local Search",
+    desc: "We align your public business details across your website and listing, then improve the pages people find when they search for your services in Lucknow.",
+    highlight: "Local Business Visibility",
   },
 ];
 
@@ -171,19 +153,18 @@ const iconMap: Record<string, React.FC<{ className?: string }>> = {
 
 /* ────────── UNIQUE SELLING POINTS ────────── */
 const usps = [
-  { icon: Eye, title: "Local Market Knowledge", desc: "We understand Hazratganj's business environment, customer behavior, and culture inside out — better than any outsider ever could." },
+  { icon: Eye, title: "Based in Hazratganj", desc: "Meet the team at our Lucknow office to discuss your goals, audience and project scope." },
   { icon: Palette, title: "Custom Strategy", desc: "No cookie-cutter plans. Every business gets a unique marketing strategy tailored to its goals, audience, and competitive landscape." },
   { icon: ShieldCheck, title: "Transparent Pricing", desc: "No surprise costs. Clear service plans, upfront fees, and flexible packages. You always know exactly what you're paying for." },
   { icon: BarChart3, title: "Monthly Reports & Analytics", desc: "Detailed monthly reports with campaign performance, ROI analysis, keyword rankings, and actionable recommendations." },
-  { icon: TrendingUp, title: "Proven Results", desc: "Our campaigns generate qualified leads, grow sales pipelines, and build strong online reputations — backed by real metrics." },
+  { icon: TrendingUp, title: "Measure Enquiries", desc: "We agree how to track the calls, messages or forms the campaign is intended to generate." },
   { icon: Users, title: "Dedicated Team", desc: "A full team of marketers, designers, developers, and strategists working together on your brand. Not a freelancer — a partner." },
 ];
 
-/* ────────── SUCCESS STORIES ────────── */
-const successStories = [
-  { business: "Hazratganj Fashion Boutique", metric: "40%", label: "Increase in Footfalls", detail: "Local SEO + Instagram marketing drove walk-in traffic within 3 months.", icon: TrendingUp },
-  { business: "Lucknow Law Firm", metric: "3×", label: "More Client Leads", detail: "Google Ads strategy generated consistent repeat client inquiries.", icon: Users },
-  { business: "Coaching Center", metric: "2×", label: "Enrollment Doubled", detail: "Custom lead-gen funnel tailored to education sector needs.", icon: Target },
+const portfolioExamples = [
+  { business: "Caffeine & Cravings", label: "Video production", detail: "Short-form café videos featured in our Lucknow client reel portfolio.", icon: Sparkles },
+  { business: "Accuved by Rekha", label: "Website development", detail: "A website for an Ayurvedic wellness brand.", icon: Globe },
+  { business: "Preserve Comm.", label: "Website development", detail: "A portfolio website for a PR and communications business.", icon: FileText },
 ];
 
 /* ────────── PAGE COMPONENT ────────── */
@@ -211,7 +192,7 @@ export default function BestDigitalMarketingAgencyHazratganj() {
           <div className="relative w-full aspect-[16/9] sm:aspect-[2.2/1] rounded-2xl sm:rounded-3xl overflow-hidden shadow-floating border border-white/10">
             <img
               src={COVER_IMAGE}
-              alt="Best Digital Marketing Agency in Hazratganj, Lucknow — Website Walae office near Hazratganj's iconic colonial architecture"
+              alt="Hazratganj, Lucknow, the neighbourhood where Website Walae is based"
               className="w-full h-full object-cover"
               loading="eager"
             />
@@ -235,11 +216,11 @@ export default function BestDigitalMarketingAgencyHazratganj() {
                 </span>
               </div>
               <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.1] max-w-4xl">
-                Best Digital Marketing Agency in{" "}
+                Digital Marketing Agency in{" "}
                 <span className="text-brand-accent">Hazratganj</span>
               </h1>
               <p className="mt-3 sm:mt-4 text-sm sm:text-base text-white/70 max-w-2xl leading-relaxed">
-                Website Walae — Your trusted digital partner helping Hazratganj businesses dominate online with SEO, social media, PPC, web design & content marketing.
+                Website Walae provides websites, local SEO, social media content, video production and Meta Ads from our Hazratganj office.
               </p>
             </div>
           </div>
@@ -265,7 +246,7 @@ export default function BestDigitalMarketingAgencyHazratganj() {
             </div>
             <div className="hidden sm:flex items-center gap-1 text-white/40">
               <Calendar className="w-3.5 h-3.5" />
-              <span>Updated 2026</span>
+              <time dateTime={MODIFIED_DATE}>Updated 15 December 2026</time>
             </div>
           </div>
         </div>
@@ -276,17 +257,17 @@ export default function BestDigitalMarketingAgencyHazratganj() {
           {/* Intro */}
           <div className="mb-12">
             <p className="text-base sm:text-lg text-white/80 leading-relaxed mb-6">
-              Hazratganj, Lucknow&apos;s most prestigious commercial hub, is experiencing a digital revolution. With businesses ranging from heritage boutiques and renowned restaurants to modern startups and professional service firms, competition for online visibility has never been fiercer. Whether you&apos;re a startup finding your feet or an established brand looking to scale, your success in 2026 hinges on one thing — a powerful digital presence.
+              <strong className="text-brand-accent">Website Walae</strong> is a digital marketing agency in Hazratganj, Lucknow. We help local retailers, cafés, clinics and service businesses build websites, improve their visibility on Google and create content for social media.
             </p>
             <p className="text-base sm:text-lg text-white/80 leading-relaxed">
-              That&apos;s where <strong className="text-brand-accent">Website Walae</strong>, the best digital marketing agency in Hazratganj, steps in. We don&apos;t just run campaigns — we engineer growth systems that generate leads, build brand equity, and deliver measurable ROI for businesses across Lucknow and beyond.
+              Start with <Link href="/services/seo-lucknow" className="text-brand-accent underline">local SEO and Google Maps</Link> if customers struggle to find you. For a new site or redesign, see our <Link href="/services/website-development-lucknow" className="text-brand-accent underline">website development options</Link>. Our <Link href="/pricing" className="text-brand-accent underline">pricing page</Link> lists starting rates.
             </p>
           </div>
 
           {/* ── WHY DIGITAL MARKETING IS A MUST ── */}
           <section className="mb-14">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mb-6">
-              Why Digital Marketing is a Must in 2026
+              How Lucknow customers find and compare businesses
             </h2>
             <p className="text-base sm:text-lg text-white/80 leading-relaxed mb-6">
               Digital marketing is no longer a &ldquo;nice-to-have&rdquo; — it&apos;s the lifeline of modern business. Most customers in Lucknow now <strong className="text-brand-accent">search online before they visit or call</strong> a business. Social media, search engines, and websites have become the primary touchpoints between brands and customers.
@@ -378,13 +359,13 @@ export default function BestDigitalMarketingAgencyHazratganj() {
           {/* ── SUCCESS STORIES ── */}
           <section className="mb-14">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mb-3">
-              Hazratganj Success Stories
+              Examples from our portfolio
             </h2>
             <p className="text-sm sm:text-base text-white/60 mb-8">
-              Real results from real businesses we&apos;ve partnered with in Hazratganj and Lucknow.
+              See the types of websites and videos our team has produced.
             </p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-              {successStories.map((story) => {
+              {portfolioExamples.map((story) => {
                 const StoryIcon = story.icon;
                 return (
                   <div
@@ -393,17 +374,16 @@ export default function BestDigitalMarketingAgencyHazratganj() {
                   >
                     <div className="absolute top-0 right-0 w-32 h-32 rounded-full bg-brand-accent/5 -translate-y-1/2 translate-x-1/2 blur-2xl" />
                     <StoryIcon className="w-8 h-8 text-brand-accent mb-4 relative z-10" />
-                    <div className="text-4xl font-extrabold text-brand-accent mb-1 relative z-10">{story.metric}</div>
-                    <div className="text-sm font-semibold text-white mb-1 relative z-10">{story.label}</div>
-                    <div className="text-[11px] font-mono text-brand-accent/70 mb-3 relative z-10">{story.business}</div>
+                    <h3 className="text-base font-semibold text-white mb-1 relative z-10">{story.business}</h3>
+                    <div className="text-[11px] font-mono text-brand-accent/70 mb-3 relative z-10">{story.label}</div>
                     <p className="text-xs text-white/55 leading-relaxed relative z-10">{story.detail}</p>
                   </div>
                 );
               })}
             </div>
-            <p className="mt-6 text-sm text-white/50 italic">
-              These aren&apos;t anomalies — they&apos;re the standard we strive for with every client.
-            </p>
+            <Link href="/work" className="mt-6 inline-block text-sm text-brand-accent underline underline-offset-4">
+              View more client work
+            </Link>
           </section>
 
           {/* ── WHY HAZRATGANJ BUSINESSES NEED DIGITAL MARKETING ── */}
@@ -458,7 +438,7 @@ export default function BestDigitalMarketingAgencyHazratganj() {
               <span>Frequently Asked Questions</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mb-8">
-              FAQs – Best Digital Marketing Agency in Hazratganj
+              Questions about working with a Hazratganj agency
             </h2>
             <HazratganjFaqAccordion faqs={faqData} />
           </section>
@@ -473,7 +453,7 @@ export default function BestDigitalMarketingAgencyHazratganj() {
               Why This Matters for Businesses in Hazratganj & Across India
             </h3>
             <p className="text-sm text-brand-text-secondary leading-relaxed">
-              Website Walae is Lucknow&apos;s premier digital marketing agency headquartered near Hazratganj, Halwasiya Market. We serve businesses across Lucknow&apos;s top commercial areas — Hazratganj, Gomti Nagar, Aminabad, Alambagh, Aliganj — and provide enterprise-grade digital marketing services to clients across Uttar Pradesh and all of India. Our deep local understanding combined with national-scale expertise makes us the ideal partner for any business looking to grow online.
+              We work from Hazratganj with clients across Lucknow, including Gomti Nagar, Aminabad, Alambagh and Aliganj. For businesses outside Lucknow, we can discuss website and marketing projects remotely.
             </p>
           </div>
 
@@ -488,13 +468,15 @@ export default function BestDigitalMarketingAgencyHazratganj() {
 
             {/* Contact Info */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
-              <div className="p-5 rounded-xl bg-white/[0.03] border border-white/5 flex items-center gap-3">
-                <MapPin className="w-5 h-5 text-brand-accent shrink-0" />
+              <a href={websiteWalaeLocation.mapsUrl} className="p-5 rounded-xl bg-white/[0.03] border border-white/5 flex items-center gap-3 hover:border-brand-accent/30 transition-colors">
+                <MapPin className="w-5 h-5 text-brand-accent shrink-0" aria-hidden="true" />
                 <div>
-                  <div className="text-xs text-white/40 font-mono">Location</div>
-                  <div className="text-sm text-white font-medium">Hazratganj, Lucknow</div>
+                  <div className="text-xs text-white/40 font-mono">Directions on Google Maps</div>
+                  <address className="not-italic text-sm text-white font-medium">
+                    {websiteWalaeLocation.address.streetAddress}, {websiteWalaeLocation.address.addressLocality}
+                  </address>
                 </div>
-              </div>
+              </a>
               <a href="tel:+917317782998" className="p-5 rounded-xl bg-white/[0.03] border border-white/5 flex items-center gap-3 hover:border-brand-accent/30 transition-colors">
                 <Phone className="w-5 h-5 text-brand-accent shrink-0" />
                 <div>
@@ -517,10 +499,10 @@ export default function BestDigitalMarketingAgencyHazratganj() {
             <div>
               <span className="text-xs font-mono text-brand-accent uppercase">Work With Website Walae</span>
               <h3 className="text-xl sm:text-2xl font-extrabold text-white mt-1">
-                Ready to dominate digital in Hazratganj?
+                Planning your next project in Lucknow?
               </h3>
               <p className="text-xs sm:text-sm text-brand-text-secondary mt-1 max-w-lg">
-                Get a free consultation with Lucknow&apos;s top digital marketing agency. Let&apos;s make your business the local brand everyone talks about.
+                Tell us what you want to improve and we&apos;ll suggest a scope for your project.
               </p>
             </div>
             <Link
